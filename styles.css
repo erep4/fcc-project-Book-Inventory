@@ -1,0 +1,59 @@
+tr[class="read"] {
+  background-image: linear-gradient(#a8daed, white);
+}
+
+tr[class="to-read"] {
+  background-image: linear-gradient(#a8daed, white);
+}
+
+tr[class="in-progress"] {
+  background-image: linear-gradient(#a8daed, white);
+}
+
+span {
+  display: inline-block;
+}
+
+tr[class="to-read"] span[class="status"] {
+  border: 1px solid black;
+  background-image: linear-gradient(#a8daed, white);
+}
+
+tr[class="read"] span[class="status"] {
+  border: 1px solid black;
+  background-image: linear-gradient(#a8daed, white);
+}
+
+tr[class="in-progress"] span[class="status"] {
+  border: 1px solid black;
+  background-image: linear-gradient(#a8daed, white);
+}
+
+span[class="status"],
+span[class^="rate"] {
+  height: 20px;
+  width: 50px;
+  padding: 5px 10px;
+}
+
+span[class^="rate"] > span {
+  border: 1px solid black;
+  border-radius: 5px;
+  margin: 5px;
+  height: 20px;
+  width: 50px;
+  background-color: rgb(209, 209, 179);
+}
+
+span[class~="one"] :first-child {
+  width: 100% !important;
+  background-image: linear-gradient(#abdaed, rgb(7, 7, 7)) !important;
+}
+
+span[class~="two"] :nth-child(-n + 2) {
+  background-image: linear-gradient(#a8daed, white);
+}
+
+span[class~="three"]>span {
+  background-image: linear-gradient(#a8daed, white);
+}

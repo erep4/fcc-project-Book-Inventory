@@ -1,39 +1,62 @@
-tr[class="read"] {
-  background-image: linear-gradient(#a8daed, white);
+body {
+  text-align: center;
+  display: block;
+  margin-top: 15px;
 }
 
-tr[class="to-read"] {
-  background-image: linear-gradient(#a8daed, white);
+table {
+  margin: 0 auto;
+  width: 900px;
 }
 
+tr[class="read"],
+tr[class="to-read"],
 tr[class="in-progress"] {
+  border-radius: 25px;
   background-image: linear-gradient(#a8daed, white);
+  transition: all 0.3s ease;
+}
+
+tr[class="read"]:hover,
+tr[class="to-read"]:hover,
+tr[class="in-progress"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 span {
   display: inline-block;
 }
 
-tr[class="to-read"] span[class="status"] {
-  border: 1px solid black;
-  background-image: linear-gradient(#a8daed, white);
-}
-
-tr[class="read"] span[class="status"] {
-  border: 1px solid black;
-  background-image: linear-gradient(#a8daed, white);
-}
-
+tr[class="to-read"] span[class="status"],
+tr[class="read"] span[class="status"],
 tr[class="in-progress"] span[class="status"] {
   border: 1px solid black;
   background-image: linear-gradient(#a8daed, white);
+  border-radius: 3px;
+  font-weight: 500;
+  text-align: center;
 }
 
-span[class="status"],
+span[class="status"] {
+  height: 50px;
+  width: 110px;
+  padding: 2px 5px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: table-cell;
+  vertical-align: middle;
+  display: flex;
+  justify-content:center;
+  align-items: center;
+  margin-left: 70px;
+}
+
+
 span[class^="rate"] {
   height: 20px;
   width: 50px;
   padding: 5px 10px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 span[class^="rate"] > span {
@@ -43,17 +66,40 @@ span[class^="rate"] > span {
   height: 20px;
   width: 50px;
   background-color: rgb(209, 209, 179);
+  transition: transform 0.2s ease;
 }
 
-span[class~="one"] :first-child {
-  width: 100% !important;
-  background-image: linear-gradient(#abdaed, rgb(7, 7, 7)) !important;
+span[class^="rate"] > span:hover {
+  transform: scale(1.05);
 }
 
-span[class~="two"] :nth-child(-n + 2) {
-  background-image: linear-gradient(#a8daed, white);
+span[class~="one"] :last-child {
+  background-image: linear-gradient(0deg, #f8d405, white);
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.2);
 }
 
-span[class~="three"]>span {
-  background-image: linear-gradient(#a8daed, white);
+span[class~="two"] :nth-child(n + 2) {
+  flex-direction: column-reverse;
+  background-image: linear-gradient(0deg, #f8d405, white);
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+span[class~="three"] > span {
+  background-image: linear-gradient(0deg, #f8d405, white);
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+tr[class="read"] span[class="status"]::before {
+  content: "✓ ";
+  font-weight: bold;
+}
+
+tr[class="in-progress"] span[class="status"]::before {
+  content: "➤ ";
+  font-weight: bold;
+}
+
+tr[class="to-read"] span[class="status"]::before {
+  content: "○ ";
+  font-weight: bold;
 }
